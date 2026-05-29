@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shop — AURELIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  .shop-hero { padding-block: clamp(40px, 6vw, 80px) 24px; }
+  .crumbs { font-size: .78rem; color: var(--ink-soft); letter-spacing: .04em; }
+  .crumbs a:hover { color: var(--accent); }
+
+  .shop-layout { display: grid; grid-template-columns: 244px 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .filters { position: sticky; top: 96px; }
+  .filter-block { padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .filter-block:first-child { padding-top: 0; }
+  .filter-block h4 { font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+  .check { display: flex; align-items: center; gap: 10px; font-size: .92rem; padding: 5px 0; cursor: pointer; color: var(--ink-soft); transition: color .2s; }
+  .check:hover { color: var(--ink); }
+  .check input { accent-color: var(--accent); width: 15px; height: 15px; }
+  .check .count { margin-left: auto; font-size: .78rem; opacity: .6; }
+  .swatch-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .col-dot { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s; }
+  .col-dot:hover { transform: scale(1.15); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--accent); }
+  .price-range { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+  .price-range input { width: 100%; }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 14px; }
+  .toolbar .count-txt { font-size: .86rem; color: var(--ink-soft); }
+  .select { border: 1px solid var(--line); background: var(--card); padding: .7em 1.1em; border-radius: 100px; font-size: .82rem; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 100px; padding: .45em 1em; font-size: .78rem; display: inline-flex; gap: 8px; align-items: center; }
+  .chip b { cursor: pointer; color: var(--accent); }
+
+  .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 56px; }
+  .pagination a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); font-size: .9rem; transition: all .3s var(--ease); }
+  .pagination a:hover, .pagination a.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .filter-toggle { display: none; }
+
+  @media (max-width: 860px) {
+    .shop-layout { grid-template-columns: 1fr; }
+    .filters { position: static; display: none; }
+    .filters.open { display: block; }
+    .filter-toggle { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="track">
+    <span>Complimentary shipping over $120</span><span>·</span><span>30-day easy returns</span><span>·</span><span>New Autumn edit now live</span>
+    <span>Complimentary shipping over $120</span><span>·</span><span>30-day easy returns</span><span>·</span><span>New Autumn edit now live</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">AUR<span>E</span>LIA</a>
+    <nav class="nav-links">
+      <a href="shop.html" class="active">Shop</a>
+      <a href="shop.html">New In</a>
+      <a href="shop.html">Collections</a>
+      <a href="index.html#story">About</a>
+      <a href="index.html#contact">Journal</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon" aria-label="Search">⌕</button>
+      <button class="icon" aria-label="Account">♡</button>
+      <a href="product.html" class="icon" aria-label="Cart" style="display:flex;align-items:center;gap:6px;">🛍 <span class="cart-pill">2</span></a>
+      <button class="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Shop hero -->
+<section class="container shop-hero">
+  <p class="crumbs reveal"><a href="index.html">Home</a> / Shop / <strong>Womenswear</strong></p>
+  <h1 class="h2 reveal" data-d="1" style="margin:.5rem 0 .4rem;">The Autumn Edit</h1>
+  <p class="muted reveal" data-d="2" style="max-width:54ch;">Considered layers in wool, cotton and cashmere — built to mix, match and last beyond the season.</p>
+</section>
+
+<section class="container" style="padding-bottom:clamp(60px,9vw,120px);">
+  <button class="btn btn--outline filter-toggle" onclick="document.querySelector('.filters').classList.toggle('open')" style="margin-bottom:20px;">Filters ⚙</button>
+  <div class="shop-layout">
+
+    <!-- Filters -->
+    <aside class="filters reveal">
+      <div class="filter-block">
+        <h4>Category</h4>
+        <label class="check"><input type="checkbox" checked /> Outerwear <span class="count">12</span></label>
+        <label class="check"><input type="checkbox" /> Knitwear <span class="count">18</span></label>
+        <label class="check"><input type="checkbox" /> Trousers <span class="count">9</span></label>
+        <label class="check"><input type="checkbox" /> Dresses <span class="count">14</span></label>
+        <label class="check"><input type="checkbox" /> Accessories <span class="count">21</span></label>
+      </div>
+      <div class="filter-block">
+        <h4>Colour</h4>
+        <div class="swatch-row">
+          <span class="col-dot" style="background:#1a1814" title="Black"></span>
+          <span class="col-dot" style="background:#d8c7b0" title="Sand"></span>
+          <span class="col-dot" style="background:#b5683f" title="Terracotta"></span>
+          <span class="col-dot" style="background:#8a9a82" title="Sage"></span>
+          <span class="col-dot" style="background:#5a554c" title="Slate"></span>
+          <span class="col-dot" style="background:#fff" title="Ivory"></span>
+        </div>
+      </div>
+      <div class="filter-block">
+        <h4>Size</h4>
+        <div class="tag-row">
+          <label class="check" style="border:1px solid var(--line);border-radius:6px;padding:6px 12px;">XS</label>
+          <label class="check" style="border:1px solid var(--accent);border-radius:6px;padding:6px 12px;color:var(--ink);">S</label>
+          <label class="check" style="border:1px solid var(--line);border-radius:6px;padding:6px 12px;">M</label>
+          <label class="check" style="border:1px solid var(--line);border-radius:6px;padding:6px 12px;">L</label>
+          <label class="check" style="border:1px solid var(--line);border-radius:6px;padding:6px 12px;">XL</label>
+        </div>
+      </div>
+      <div class="filter-block">
+        <h4>Price</h4>
+        <div class="price-range"><span>$0</span><input type="range" min="0" max="300" value="220" /><span>$300</span></div>
+      </div>
+    </aside>
+
+    <!-- Results -->
+    <div>
+      <div class="toolbar reveal">
+        <span class="count-txt">Showing <strong>8</strong> of 74 products</span>
+        <select class="select">
+          <option>Sort: Featured</option>
+          <option>Newest first</option>
+          <option>Price: Low to high</option>
+          <option>Price: High to low</option>
+          <option>Best rating</option>
+        </select>
+      </div>
+
+      <div class="chips reveal">
+        <span class="chip">Outerwear <b>×</b></span>
+        <span class="chip">Size: S <b>×</b></span>
+        <span class="chip">Under $300 <b>×</b></span>
+        <a href="#" style="font-size:.78rem;color:var(--ink-soft);text-decoration:underline;align-self:center;">Clear all</a>
+      </div>
+
+      <div class="product-grid">
+        <article class="card reveal"><div class="card-media"><span class="badge">Bestseller</span><img class="main" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Outerwear</span><h3 class="card-title">The Wool Overcoat</h3><div class="stars">★★★★★</div><div class="card-price">$248</div></div></article>
+
+        <article class="card reveal" data-d="1"><div class="card-media"><span class="badge" style="background:var(--sage)">New</span><img class="main" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Knitwear</span><h3 class="card-title">Merino Crew Knit</h3><div class="stars">★★★★★</div><div class="card-price">$96</div></div></article>
+
+        <article class="card reveal" data-d="2"><div class="card-media"><img class="main" src="https://images.unsplash.com/photo-1551489186-cf8726f514f8?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Trousers</span><h3 class="card-title">Tailored Trouser</h3><div class="stars">★★★★☆</div><div class="card-price">$128 <span class="was">$160</span></div></div></article>
+
+        <article class="card reveal" data-d="3"><div class="card-media"><span class="badge" style="background:var(--ink)">Limited</span><img class="main" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Accessories</span><h3 class="card-title">Everyday Leather Tote</h3><div class="stars">★★★★★</div><div class="card-price">$185</div></div></article>
+
+        <article class="card reveal"><div class="card-media"><img class="main" src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Dresses</span><h3 class="card-title">Linen Midi Dress</h3><div class="stars">★★★★★</div><div class="card-price">$142</div></div></article>
+
+        <article class="card reveal" data-d="1"><div class="card-media"><span class="badge" style="background:var(--sage)">New</span><img class="main" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Knitwear</span><h3 class="card-title">Cashmere Cardigan</h3><div class="stars">★★★★★</div><div class="card-price">$210</div></div></article>
+
+        <article class="card reveal" data-d="2"><div class="card-media"><img class="main" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Accessories</span><h3 class="card-title">Silk Neck Scarf</h3><div class="stars">★★★★☆</div><div class="card-price">$58</div></div></article>
+
+        <article class="card reveal" data-d="3"><div class="card-media"><span class="badge">Bestseller</span><img class="main" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Tops</span><h3 class="card-title">Organic Cotton Tee</h3><div class="stars">★★★★★</div><div class="card-price">$42</div></div></article>
+      </div>
+
+      <nav class="pagination reveal">
+        <a href="#">‹</a>
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">…</a>
+        <a href="#">9</a>
+        <a href="#">›</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand">AUR<span style="color:var(--accent)">E</span>LIA</a>
+        <p style="margin-top:1rem;max-width:34ch;font-size:.9rem;">Considered fashion essentials, made to last. Designed in Tunis, made responsibly.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="shop.html">New In</a></li><li><a href="shop.html">Womenswear</a></li><li><a href="shop.html">Knitwear</a></li><li><a href="shop.html">Accessories</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html#story">About</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AURELIA. All rights reserved.</span>
+      <span>Visa · Mastercard · PayPal · Apple Pay</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

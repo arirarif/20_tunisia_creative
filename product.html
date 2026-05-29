@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Wool Overcoat — AURELIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  .pdp { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 4vw, 64px); align-items: start; padding-block: clamp(28px, 4vw, 48px) clamp(60px,9vw,110px); }
+
+  /* Gallery */
+  .gallery { position: sticky; top: 96px; display: grid; grid-template-columns: 74px 1fr; gap: 16px; }
+  .thumbs { display: flex; flex-direction: column; gap: 12px; }
+  .thumb { aspect-ratio: 3/4; border-radius: 8px; overflow: hidden; cursor: pointer; opacity: .55; border: 2px solid transparent; transition: opacity .3s, border-color .3s; }
+  .thumb.active, .thumb:hover { opacity: 1; border-color: var(--accent); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .main-img { aspect-ratio: 3/4; border-radius: var(--radius-lg); overflow: hidden; background: var(--paper-2); }
+  .main-img img { width: 100%; height: 100%; object-fit: cover; transition: opacity .4s; }
+
+  /* Info */
+  .pdp-info .crumbs { font-size: .78rem; color: var(--ink-soft); margin-bottom: 18px; }
+  .pdp-info h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 500; line-height: 1.05; margin-bottom: .5rem; }
+  .review-line { display: flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--ink-soft); margin-bottom: 1.2rem; }
+  .price-now { font-size: 1.6rem; font-weight: 600; }
+  .price-now .was { font-size: 1.1rem; color: var(--ink-soft); text-decoration: line-through; font-weight: 400; margin-left: .6rem; }
+  .save-tag { background: var(--accent); color: #fff; font-size: .7rem; padding: .3em .7em; border-radius: 100px; margin-left: .6rem; letter-spacing: .06em; }
+  .pdp-desc { color: var(--ink-soft); margin: 1.4rem 0; }
+
+  .opt-label { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin: 1.4rem 0 .7rem; display: flex; justify-content: space-between; }
+  .opt-label a { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--accent); text-decoration: underline; }
+  .swatches { display: flex; gap: 12px; }
+  .sw { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; position: relative; transition: transform .2s; }
+  .sw.selected { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink); }
+  .sw:hover { transform: scale(1.08); }
+  .sizes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .size { min-width: 50px; padding: .7em 0; text-align: center; border: 1px solid var(--line); border-radius: 8px; font-size: .9rem; cursor: pointer; transition: all .25s var(--ease); }
+  .size.selected { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .size.out { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+  .size:not(.out):hover { border-color: var(--ink); }
+
+  .buy-row { display: flex; gap: 12px; margin-top: 1.8rem; }
+  .qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 100px; overflow: hidden; }
+  .qty button { width: 46px; height: 52px; font-size: 1.2rem; transition: background .2s; }
+  .qty button:hover { background: var(--paper-2); }
+  .qty output { min-width: 30px; text-align: center; font-weight: 600; }
+  .add-cart { flex: 1; }
+
+  .assurances { display: flex; gap: 22px; margin-top: 1.6rem; flex-wrap: wrap; font-size: .82rem; color: var(--ink-soft); }
+  .assurances span { display: flex; align-items: center; gap: 8px; }
+
+  /* Accordion */
+  .acc { margin-top: 2rem; border-top: 1px solid var(--line); }
+  .acc-item { border-bottom: 1px solid var(--line); }
+  .acc-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-weight: 600; font-size: .95rem; }
+  .acc-head .pm { font-size: 1.3rem; transition: transform .3s var(--ease); color: var(--accent); }
+  .acc-head.open .pm { transform: rotate(45deg); }
+  .acc-panel { max-height: 0; overflow: hidden; transition: max-height .4s var(--ease); }
+  .acc-panel p, .acc-panel ul { color: var(--ink-soft); font-size: .92rem; padding-bottom: 18px; }
+  .acc-panel ul { padding-left: 18px; list-style: disc; }
+
+  .related-head { margin-bottom: 36px; }
+  @media (max-width: 860px) {
+    .pdp { grid-template-columns: 1fr; }
+    .gallery { position: static; grid-template-columns: 1fr; }
+    .thumbs { flex-direction: row; order: 2; }
+    .thumb { width: 70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="track">
+    <span>Complimentary shipping over $120</span><span>·</span><span>30-day easy returns</span><span>·</span><span>New Autumn edit now live</span>
+    <span>Complimentary shipping over $120</span><span>·</span><span>30-day easy returns</span><span>·</span><span>New Autumn edit now live</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">AUR<span>E</span>LIA</a>
+    <nav class="nav-links">
+      <a href="shop.html">Shop</a>
+      <a href="shop.html">New In</a>
+      <a href="shop.html">Collections</a>
+      <a href="index.html#story">About</a>
+      <a href="index.html#contact">Journal</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon" aria-label="Search">⌕</button>
+      <button class="icon" aria-label="Account">♡</button>
+      <a href="product.html" class="icon" aria-label="Cart" style="display:flex;align-items:center;gap:6px;">🛍 <span class="cart-pill">2</span></a>
+      <button class="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="container pdp">
+  <!-- Gallery -->
+  <div class="gallery reveal">
+    <div class="thumbs">
+      <div class="thumb active" data-thumb><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=200&q=80" alt=""></div>
+      <div class="thumb" data-thumb><img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=200&q=80" alt=""></div>
+      <div class="thumb" data-thumb><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=200&q=80" alt=""></div>
+      <div class="thumb" data-thumb><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=200&q=80" alt=""></div>
+    </div>
+    <div class="main-img">
+      <img data-main-img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=80" alt="The Wool Overcoat">
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="pdp-info reveal" data-d="1">
+    <p class="crumbs"><a href="index.html">Home</a> / <a href="shop.html">Outerwear</a> / The Wool Overcoat</p>
+    <h1>The Wool Overcoat</h1>
+    <div class="review-line">
+      <span class="stars">★★★★★</span> 4.9 · <a href="#reviews" style="text-decoration:underline;">216 reviews</a> · <span style="color:var(--sage);font-weight:600;">In stock</span>
+    </div>
+    <div class="price-now">$248 <span class="was">$320</span><span class="save-tag">Save 22%</span></div>
+
+    <p class="pdp-desc">A timeless double-faced wool overcoat, tailored for an easy drape and made to layer over everything. Cut from responsibly-sourced Italian wool with a clean, collarless neckline.</p>
+
+    <!-- Colour -->
+    <div class="opt-label">Colour — <em style="font-style:normal;color:var(--ink-soft)">Camel</em></div>
+    <div class="swatches" data-swatches>
+      <span class="sw selected" data-val="camel" style="background:#c8a878" title="Camel"></span>
+      <span class="sw" data-val="black" style="background:#1a1814" title="Black"></span>
+      <span class="sw" data-val="sage" style="background:#8a9a82" title="Sage"></span>
+      <span class="sw" data-val="ivory" style="background:#f3ede2" title="Ivory"></span>
+    </div>
+
+    <!-- Size -->
+    <div class="opt-label">Size <a href="#">Size guide</a></div>
+    <div class="sizes" data-swatches>
+      <div class="size" data-val="xs">XS</div>
+      <div class="size selected" data-val="s">S</div>
+      <div class="size" data-val="m">M</div>
+      <div class="size" data-val="l">L</div>
+      <div class="size out" data-val="xl">XL</div>
+    </div>
+
+    <!-- Buy -->
+    <div class="buy-row">
+      <div class="qty" data-qty>
+        <button data-step="-" aria-label="Decrease">−</button>
+        <output>1</output>
+        <button data-step="+" aria-label="Increase">+</button>
+      </div>
+      <button class="btn btn--solid add-cart">Add to cart — $248</button>
+    </div>
+    <p style="margin-top:12px;font-size:.84rem;" class="muted">or 4 interest-free payments of $62 · <strong style="color:var(--ink)">Klarna</strong></p>
+
+    <div class="assurances">
+      <span>🚚 Free shipping over $120</span>
+      <span>↩ 30-day returns</span>
+      <span>🔒 Secure checkout</span>
+    </div>
+
+    <!-- Accordion -->
+    <div class="acc">
+      <div class="acc-item">
+        <button class="acc-head open" data-acc>Details & Fit <span class="pm">+</span></button>
+        <div class="acc-panel" style="max-height:200px;">
+          <ul>
+            <li>80% virgin wool, 20% recycled cashmere</li>
+            <li>Relaxed, true-to-size fit — model is 5'9" wearing S</li>
+            <li>Fully lined · horn buttons · two welt pockets</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" data-acc>Shipping & Returns <span class="pm">+</span></button>
+        <div class="acc-panel"><p>Free standard shipping on orders over $120 (2–4 business days). Express available at checkout. Free returns within 30 days — we'll email you a prepaid label.</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" data-acc>Care <span class="pm">+</span></button>
+        <div class="acc-panel"><p>Dry clean only. Store on a wide hanger to keep the shoulder line. Steam lightly to refresh between wears.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="related-head center">
+      <p class="eyebrow reveal">Complete the look</p>
+      <h2 class="h2 reveal" data-d="1">You may also like</h2>
+    </div>
+    <div class="product-grid">
+      <article class="card reveal"><div class="card-media"><span class="badge" style="background:var(--sage)">New</span><img class="main" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Knitwear</span><h3 class="card-title">Merino Crew Knit</h3><div class="stars">★★★★★</div><div class="card-price">$96</div></div></article>
+      <article class="card reveal" data-d="1"><div class="card-media"><img class="main" src="https://images.unsplash.com/photo-1551489186-cf8726f514f8?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Trousers</span><h3 class="card-title">Tailored Trouser</h3><div class="stars">★★★★☆</div><div class="card-price">$128 <span class="was">$160</span></div></div></article>
+      <article class="card reveal" data-d="2"><div class="card-media"><span class="badge" style="background:var(--ink)">Limited</span><img class="main" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Accessories</span><h3 class="card-title">Everyday Leather Tote</h3><div class="stars">★★★★★</div><div class="card-price">$185</div></div></article>
+      <article class="card reveal" data-d="3"><div class="card-media"><img class="main" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt=""><img class="alt" src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?auto=format&fit=crop&w=600&q=80" alt=""><a href="product.html" class="quick-add">Quick add +</a></div><div class="card-body"><span class="card-cat">Accessories</span><h3 class="card-title">Silk Neck Scarf</h3><div class="stars">★★★★☆</div><div class="card-price">$58</div></div></article>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand">AUR<span style="color:var(--accent)">E</span>LIA</a>
+        <p style="margin-top:1rem;max-width:34ch;font-size:.9rem;">Considered fashion essentials, made to last. Designed in Tunis, made responsibly.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="shop.html">New In</a></li><li><a href="shop.html">Womenswear</a></li><li><a href="shop.html">Knitwear</a></li><li><a href="shop.html">Accessories</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="index.html#story">About</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Journal</a></li><li><a href="#">Careers</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AURELIA. All rights reserved.</span>
+      <span>Visa · Mastercard · PayPal · Apple Pay</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
